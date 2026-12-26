@@ -1,0 +1,87 @@
+{
+  "metadata": {
+    "dataset": "MCA CIN Company Classification Codes",
+    "version": "2026.1",
+    "sourceUrl": "https://www.mca.gov.in/",
+    "effectiveDate": "2014-04-01",
+    "lastReviewed": "2026-12-27",
+    "notes": "3-letter ownership/classification codes at positions 13-15 of an Indian CIN. Explicitly distinguishes standard documented codes from legacy and rare classifications."
+  },
+  "codes": {
+    "PTC": {
+      "label": "Private Limited Company",
+      "status": "DOCUMENTED",
+      "description": "Company limited by shares with restricted share transfer and member limits under Section 2(68)."
+    },
+    "PLC": {
+      "label": "Public Limited Company",
+      "status": "DOCUMENTED",
+      "description": "Public company limited by shares permitted to invite public subscription (listed or unlisted)."
+    },
+    "OPC": {
+      "label": "One Person Company",
+      "status": "DOCUMENTED",
+      "description": "Private company structure incorporated with a single shareholder under the Companies Act, 2013."
+    },
+    "FTC": {
+      "label": "Subsidiary of Foreign Company",
+      "status": "DOCUMENTED",
+      "description": "Company incorporated in India that is a subsidiary of a body corporate incorporated outside India."
+    },
+    "GOI": {
+      "label": "Government Company (Central)",
+      "status": "DOCUMENTED",
+      "description": "Company in which 51% or more paid-up share capital is held by the Central Government of India."
+    },
+    "SGC": {
+      "label": "State Government Company",
+      "status": "DOCUMENTED",
+      "description": "Company in which 51% or more paid-up share capital is held by one or more State Governments."
+    },
+    "NPL": {
+      "label": "Section 8 / Non-Profit Company",
+      "status": "DOCUMENTED",
+      "description": "Not-for-profit company licensed under Section 8 (formerly Section 25) to promote commerce, art, science, charity, or similar objects."
+    },
+    "NNP": {
+      "label": "Not-for-Profit Company (Legacy)",
+      "status": "LEGACY",
+      "description": "Historical designation used for certain non-profit/Section 25 entities."
+    },
+    "ULL": {
+      "label": "Public Unlimited Liability Company",
+      "status": "DOCUMENTED",
+      "description": "Public company incorporated with unlimited liability of its members."
+    },
+    "ULT": {
+      "label": "Private Unlimited Liability Company",
+      "status": "DOCUMENTED",
+      "description": "Private company incorporated with unlimited liability of its members."
+    },
+    "GAP": {
+      "label": "General Association — Public",
+      "status": "DOCUMENTED",
+      "description": "General public association or guarantee-backed public body registered under corporate law."
+    },
+    "GAT": {
+      "label": "General Association — Private",
+      "status": "DOCUMENTED",
+      "description": "General private association or guarantee-backed private entity."
+    },
+    "FLC": {
+      "label": "Financial Lease Company",
+      "status": "LEGACY",
+      "description": "Legacy classification code for financial leasing entities."
+    },
+    "NCO": {
+      "label": "Nidhi Company",
+      "status": "COMMUNITY_REPORTED",
+      "description": "Classification code reported in filings for mutual benefit / Nidhi companies; verify against MCA master data."
+    },
+    "NCI": {
+      "label": "Non-Commercial / Institutional (Legacy)",
+      "status": "LEGACY",
+      "description": "Rare legacy classification code observed on older registrations; confirm directly with MCA."
+    }
+  }
+}

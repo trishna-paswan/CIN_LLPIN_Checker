@@ -1,0 +1,66 @@
+{
+  "metadata": {
+    "dataset": "MCA Legacy & Historical State/UT CIN Codes",
+    "version": "2026.1",
+    "sourceUrl": "https://www.mca.gov.in/",
+    "effectiveDate": "2000-01-01",
+    "lastReviewed": "2026-12-27",
+    "notes": "Historical, renamed, or merged state and union territory codes still validly carried on older registered Indian CINs."
+  },
+  "codes": {
+    "BH": {
+      "name": "Bihar",
+      "category": "STATE",
+      "replacedBy": "BR",
+      "notes": "Legacy TIN/pre-standardisation code for Bihar. Modern CIN filings use BR."
+    },
+    "CG": {
+      "name": "Chhattisgarh",
+      "category": "STATE",
+      "replacedBy": "CT",
+      "notes": "Alternate historical reference used in some filings; MCA standard CIN code is CT."
+    },
+    "DD": {
+      "name": "Daman and Diu",
+      "category": "UT",
+      "replacedBy": "DN/DD",
+      "notes": "Legacy code prior to merger into Dadra and Nagar Haveli and Daman and Diu (2020)."
+    },
+    "DN": {
+      "name": "Dadra and Nagar Haveli",
+      "category": "UT",
+      "replacedBy": "DN/DD",
+      "notes": "Legacy code prior to merger into Dadra and Nagar Haveli and Daman and Diu (2020)."
+    },
+    "OR": {
+      "name": "Odisha (formerly Orissa)",
+      "category": "STATE",
+      "replacedBy": "OD",
+      "notes": "Historical code issued prior to the official renaming to Odisha (OD)."
+    },
+    "PN": {
+      "name": "Punjab",
+      "category": "STATE",
+      "replacedBy": "PB",
+      "notes": "Legacy alias occasionally seen on historical corporate records; current code is PB."
+    },
+    "TS": {
+      "name": "Telangana",
+      "category": "STATE",
+      "replacedBy": "TG",
+      "notes": "Former official code for Telangana prior to the state's administrative adoption of TG."
+    },
+    "UK": {
+      "name": "Uttarakhand",
+      "category": "STATE",
+      "replacedBy": "UT",
+      "notes": "Alternate abbreviation sometimes mistaken in filings; MCA standard CIN code is UT (legacy UR)."
+    },
+    "UR": {
+      "name": "Uttarakhand (formerly Uttaranchal)",
+      "category": "STATE",
+      "replacedBy": "UT",
+      "notes": "Historical code issued prior to the transition from Uttaranchal to Uttarakhand (UT)."
+    }
+  }
+}

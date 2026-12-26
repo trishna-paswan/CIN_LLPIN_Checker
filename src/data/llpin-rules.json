@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "dataset": "LLPIN Structural Validation Rules",
+    "version": "2026.1",
+    "sourceUrl": "https://www.mca.gov.in/",
+    "effectiveDate": "2009-04-01",
+    "lastReviewed": "2026-12-27",
+    "notes": "Separates the statutory 7-character alphanumeric length from the standard MCA sequential AAA-1234 display profile."
+  },
+  "officialLengthRule": {
+    "length": 7,
+    "allowDisplayHyphen": true,
+    "hyphenPosition": 3,
+    "allowedCharacters": "ASCII alphanumeric (A-Z, 0-9)"
+  },
+  "strictObservedPattern": {
+    "name": "AAA-1234",
+    "regex": "^[A-Z]{3}[0-9]{4}$",
+    "alphabeticPrefixLength": 3,
+    "numericSequenceLength": 4,
+    "description": "3 uppercase letters followed by 4 digits (optional hyphen between prefix and digits in display format, e.g., AAS-2513)."
+  },
+  "limitations": "LLPIN is assigned sequentially by MCA under the LLP Act, 2008. It does not encode state of registration, incorporation year, industry classification, or listing status."
+}
