@@ -44,14 +44,46 @@ export function CheckerWorkspace() {
 
   return (
     <div className="space-y-8">
-      {/* Hero section — one clear sentence */}
-      <section className="max-w-3xl">
-        <h1 className="text-[28px] font-bold leading-[1.18] tracking-[-0.025em] text-[#0B1F3A] sm:text-[36px]">
-          CIN &amp; LLPIN Checker
-        </h1>
-        <p className="mt-2.5 text-[15px] leading-relaxed text-[#475569] sm:text-base">
-          Validate, decode, and audit bulk Indian Corporate Identification Numbers and LLP Identification Numbers instantly in your browser—built for CAs, Company Secretaries, and compliance teams.
-        </p>
+      {/* Hero section — one clear sentence + zero-instruction format preview */}
+      <section className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div className="max-w-2xl">
+          <h1 className="text-[28px] font-bold leading-[1.16] tracking-[-0.025em] text-[#0B1F3A] sm:text-[36px]">
+            CIN &amp; LLPIN Checker
+          </h1>
+          <p className="mt-2.5 text-[15px] leading-relaxed text-[#475569] sm:text-base">
+            Validate, decode, and audit bulk Indian Corporate Identification Numbers and LLP Identification Numbers instantly in your browser—built for CAs, Company Secretaries, and compliance teams.
+          </p>
+        </div>
+
+        {/* Crisp self-explanatory CIN anatomy preview */}
+        <div
+          aria-label="Example CIN format anatomy"
+          className="hidden rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2.5 shadow-xs sm:inline-block"
+        >
+          <div className="mb-1.5 flex items-center justify-between gap-4 text-[10px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">
+            <span>21-char CIN Structure</span>
+            <span className="font-mono text-[#1E40AF]">LLPIN: AAA-1234</span>
+          </div>
+          <div className="flex items-center gap-1 font-mono text-[12px] font-semibold">
+            {[
+              { code: "L", label: "List", color: "text-[#0B1F3A] bg-[#F1F5F9]" },
+              { code: "17110", label: "NIC", color: "text-[#1E40AF] bg-[#EFF6FF]" },
+              { code: "MH", label: "State", color: "text-[#047857] bg-[#ECFDF5]" },
+              { code: "1973", label: "Year", color: "text-[#0B1F3A] bg-[#F1F5F9]" },
+              { code: "PLC", label: "Type", color: "text-[#1E40AF] bg-[#EFF6FF]" },
+              { code: "019786", label: "ROC", color: "text-[#475569] bg-[#F8FAFC]" },
+            ].map((part) => (
+              <div key={part.label} className="flex flex-col items-center">
+                <span className={`rounded px-1.5 py-0.5 border border-[#E2E8F0] ${part.color}`}>
+                  {part.code}
+                </span>
+                <span className="mt-0.5 font-sans text-[9px] font-medium text-[#64748B]">
+                  {part.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* Main Input */}
@@ -107,6 +139,8 @@ export function CheckerWorkspace() {
             onSearchChange={resultsView.setSearchQuery}
             expandedIds={resultsView.expandedIds}
             onToggleExpand={resultsView.toggleExpand}
+            onExpandAll={resultsView.expandAll}
+            onCollapseAll={resultsView.collapseAll}
             hasMore={resultsView.hasMore}
             onLoadMore={resultsView.loadMore}
             onResetFilters={resultsView.resetView}

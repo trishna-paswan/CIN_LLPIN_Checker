@@ -64,10 +64,12 @@ export function ErrorList({ errors }: ErrorListProps) {
                         </span>
                       )}
                       {err.actualValue && (
-                        <span>
+                        <span className="min-w-0 max-w-full break-all">
                           Actual:{" "}
                           <code className="font-mono font-medium text-[#0B1F3A]">
-                            {err.actualValue}
+                            {err.actualValue.length > 80
+                              ? `${err.actualValue.slice(0, 80)}… (${err.actualValue.length} chars)`
+                              : err.actualValue}
                           </code>
                         </span>
                       )}

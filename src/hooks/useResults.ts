@@ -66,6 +66,14 @@ export function useResults(results: ValidationResult[]) {
     });
   };
 
+  const expandAll = (ids: string[]) => {
+    setExpandedIds(new Set(ids));
+  };
+
+  const collapseAll = () => {
+    setExpandedIds(new Set());
+  };
+
   const resetView = () => {
     setFilter("ALL");
     setSearchQuery("");
@@ -94,6 +102,8 @@ export function useResults(results: ValidationResult[]) {
     loadMore,
     expandedIds,
     toggleExpand,
+    expandAll,
+    collapseAll,
     resetView,
   };
 }

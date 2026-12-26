@@ -20,6 +20,33 @@ describe("CIN validation & decoding", () => {
     });
   });
 
+  it("decodes Reliance Industries example L17110MH1973PLC019786 accurately as textiles (Legacy NIC-2004)", () => {
+    const [input] = parseInput("L17110MH1973PLC019786");
+    const outcome = validateCIN(input);
+
+    expect(outcome.formatStatus).toBe("VALID");
+    expect(outcome.referenceStatus).toBe("RECOGNISED");
+    expect(outcome.decoded).toMatchObject({
+      listingStatus: { code: "L", label: "Listed" },
+      industry: { code: "17110", recognized: true, matchLevel: "EXACT_5_DIGIT" },
+      state: { code: "MH", name: "Maharashtra", legacy: false },
+      incorporationYear: 1973,
+      classification: { code: "PLC", label: "Public Limited Company", recognized: true },
+      rocRegistrationNumber: "019786",
+    });
+    expect(outcome.decoded?.industry?.description?.toLowerCase()).toContain("textile");
+  });
+
+  it("does not assign NIC-2008 division labels to unmatched pre-2008 CIN codes", () => {
+    const [input] = parseInput("L17999MH1985PLC012345");
+    const outcome = validateCIN(input);
+
+    expect(outcome.formatStatus).toBe("VALID");
+    expect(outcome.decoded?.industry?.matchLevel).toBe("LEGACY_SCHEME_UNMATCHED");
+    expect(outcome.decoded?.industry?.divisionDescription).toBeUndefined();
+    expect(outcome.warnings.some((w) => w.includes("NIC-1987/2004"))).toBe(true);
+  });
+
   it("preserves leading zeros in ROC registration number", () => {
     const [input] = parseInput("L85110KA1981PLC013115");
     const outcome = validateCIN(input);

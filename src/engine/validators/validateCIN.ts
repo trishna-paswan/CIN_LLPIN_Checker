@@ -115,6 +115,17 @@ export function validateCIN(
         expectedValue: "5 numeric digits (00000-99999)",
       })
     );
+  } else if (decoded.industry?.matchLevel === "LEGACY_SCHEME_UNMATCHED") {
+    const msg = `Pre-2008 NIC code ${segments.industry} uses legacy NIC-1987/2004 numbering and was not matched exactly in the bundled table. Verify against MCA master data rather than NIC-2008 divisions.`;
+    errors.push(
+      createValidationError("CIN-005", {
+        message: msg,
+        position: { start: 2, end: 6 },
+        actualValue: segments.industry,
+        expectedValue: "Verify exact 5-digit legacy NIC-1987/2004 code on MCA",
+      })
+    );
+    warnings.push(msg);
   } else if (decoded.industry?.matchLevel === "DIVISION_ONLY") {
     const msg = `Exact 5-digit NIC code ${segments.industry} not in bundled table; matched 2-digit division ${decoded.industry.divisionCode} (${decoded.industry.divisionDescription}).`;
     errors.push(

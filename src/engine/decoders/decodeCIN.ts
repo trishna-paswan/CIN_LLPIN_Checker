@@ -49,6 +49,15 @@ export function decodeCINSegments(
   }
 
   // 2. Industry / NIC code (pos 2-6)
+  // Resolve incorporation year first so pre-2008 CINs do not falsely fall back to NIC-2008 divisions.
+  const numericYearCheck = isAsciiDigits(segments.year)
+    ? Number.parseInt(segments.year, 10)
+    : undefined;
+  const isPre2008 =
+    numericYearCheck !== undefined &&
+    numericYearCheck >= yearRange.min &&
+    numericYearCheck < 2008;
+
   if (isAsciiDigits(segments.industry)) {
     const exactDescription = nicCodesData.exactCodes[segments.industry];
     const divisionCode = segments.industry.slice(0, 2);
@@ -58,10 +67,18 @@ export function decodeCINSegments(
       decoded.industry = {
         code: segments.industry,
         description: exactDescription,
-        divisionCode,
-        divisionDescription,
+        divisionCode: isPre2008 ? undefined : divisionCode,
+        divisionDescription: isPre2008 ? undefined : divisionDescription,
         recognized: true,
         matchLevel: "EXACT_5_DIGIT",
+      };
+    } else if (isPre2008) {
+      // Avoid assigning a potentially wrong NIC-2008 division label to pre-2008 NIC-1987/2004 codes
+      decoded.industry = {
+        code: segments.industry,
+        divisionCode,
+        recognized: false,
+        matchLevel: "LEGACY_SCHEME_UNMATCHED",
       };
     } else if (divisionDescription) {
       decoded.industry = {

@@ -19,9 +19,9 @@ interface IdentifierInputProps {
 
 const PLACEHOLDER_TEXT = `Paste one CIN or LLPIN per line — mixed lists and lowercase are supported:
 
+L17110MH1973PLC019786
 U72900KA2020PTC134567
-L85110KA1981PLC013115
-AAS-2513
+AAA-1234
 u62011mh2022opc389012`;
 
 export function IdentifierInput({

@@ -47,6 +47,15 @@ describe("End-to-end validation pipeline & CSV safeguards", () => {
     expect(summary.llpinCount).toBe(1000);
   });
 
+  it("isolates extremely long single-line garbage input safely", () => {
+    const longLine = "X".repeat(500);
+    const { results, summary } = runValidationPipeline(`L17110MH1973PLC019786\n${longLine}\nAAA-1234`);
+    expect(results).toHaveLength(3);
+    expect(summary.valid).toBe(2);
+    expect(summary.unknown).toBe(1);
+    expect(results[1].identifierType).toBe("UNKNOWN");
+  });
+
   it("neutralises spreadsheet formula injection in CSV export and preserves leading zeros", () => {
     expect(sanitizeCsvCell("=CMD|' /C calc'!A0")).toBe("'=CMD|' /C calc'!A0");
     expect(sanitizeCsvCell("+SUM(A1:A2)")).toBe("'+SUM(A1:A2)");

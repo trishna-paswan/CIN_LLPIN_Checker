@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { DATASET_REVIEWED_DATE, DATASET_VERSION } from "@/utils/constants";
+import { FileSureLogo } from "../common/FileSureLogo";
 
 export function Footer() {
   return (
@@ -8,13 +8,7 @@ export function Footer() {
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-col gap-1.5">
             <div className="flex items-center gap-2">
-              <Image
-                src="/images/filesure-logo.svg"
-                alt="FileSure"
-                width={20}
-                height={20}
-                className="h-5 w-5"
-              />
+              <FileSureLogo size={20} />
               <span className="text-sm font-semibold text-[#0B1F3A]">
                 FileSure<span className="text-[#1D4ED8]">.in</span>
               </span>

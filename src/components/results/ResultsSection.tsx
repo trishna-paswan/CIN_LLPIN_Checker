@@ -22,6 +22,8 @@ interface ResultsSectionProps {
   onSearchChange: (query: string) => void;
   expandedIds: Set<string>;
   onToggleExpand: (id: string) => void;
+  onExpandAll: (ids: string[]) => void;
+  onCollapseAll: () => void;
   hasMore: boolean;
   onLoadMore: () => void;
   onResetFilters: () => void;
@@ -41,6 +43,8 @@ export function ResultsSection({
   onSearchChange,
   expandedIds,
   onToggleExpand,
+  onExpandAll,
+  onCollapseAll,
   hasMore,
   onLoadMore,
   onResetFilters,
@@ -147,34 +151,58 @@ export function ResultsSection({
         </div>
       )}
 
-      {/* Filter tabs */}
-      <div className="flex items-center gap-1 overflow-x-auto border-b border-[#E2E8F0] bg-[#F8FAFC]/60 px-4 py-2 sm:px-6">
-        {tabs.map((tab) => {
-          const isActive = filter === tab.key;
-          return (
-            <button
-              key={tab.key}
-              type="button"
-              onClick={() => onFilterChange(tab.key)}
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors ${
-                isActive
-                  ? "bg-white text-[#0B1F3A] shadow-xs ring-1 ring-[#E2E8F0]"
-                  : "text-[#64748B] hover:bg-white/60 hover:text-[#0B1F3A]"
-              }`}
-            >
-              <span>{tab.label}</span>
-              <span
-                className={`rounded px-1.5 py-0.5 font-mono text-[10px] tabular-nums ${
+      {/* Filter tabs (wrapped on small screens so zero tabs clip) */}
+      <div className="flex flex-col gap-2 border-b border-[#E2E8F0] bg-[#F8FAFC]/60 px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {tabs.map((tab) => {
+            const isActive = filter === tab.key;
+            return (
+              <button
+                key={tab.key}
+                type="button"
+                onClick={() => onFilterChange(tab.key)}
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors ${
                   isActive
-                    ? "bg-[#EFF6FF] text-[#1E40AF]"
-                    : "bg-[#E2E8F0]/60 text-[#475569]"
+                    ? "bg-white text-[#0B1F3A] shadow-xs ring-1 ring-[#E2E8F0]"
+                    : "text-[#64748B] hover:bg-white/60 hover:text-[#0B1F3A]"
                 }`}
               >
-                {tab.count.toLocaleString("en-IN")}
-              </span>
-            </button>
-          );
-        })}
+                <span>{tab.label}</span>
+                <span
+                  className={`rounded px-1.5 py-0.5 font-mono text-[10px] tabular-nums ${
+                    isActive
+                      ? "bg-[#EFF6FF] text-[#1E40AF]"
+                      : "bg-[#E2E8F0]/60 text-[#475569]"
+                  }`}
+                >
+                  {tab.count.toLocaleString("en-IN")}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {visibleResults.length > 0 && visibleResults.length <= 50 && (
+          <div className="flex items-center gap-2 text-[11px]">
+            {expandedIds.size > 0 ? (
+              <button
+                type="button"
+                onClick={onCollapseAll}
+                className="font-medium text-[#475569] transition-colors hover:text-[#0B1F3A]"
+              >
+                Collapse all
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => onExpandAll(visibleResults.map((r) => r.id))}
+                className="font-medium text-[#1D4ED8] transition-colors hover:text-[#1E40AF]"
+              >
+                Expand all
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Table / mobile cards */}

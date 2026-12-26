@@ -52,13 +52,16 @@ export function ResultsTableRow({
         </td>
 
         <td className="max-w-[230px] px-3 py-3">
-          <div className="flex flex-col gap-1">
-            <span className="truncate font-mono text-[12.5px] font-medium text-[#0B1F3A]">
+          <div className="flex min-w-0 flex-col gap-1">
+            <span
+              className="truncate font-mono text-[12.5px] font-medium text-[#0B1F3A]"
+              title={result.originalValue}
+            >
               {result.originalValue}
             </span>
             <div className="flex flex-wrap items-center gap-1.5">
               {result.originalValue !== result.normalizedValue && (
-                <span className="font-mono text-[10px] text-[#64748B]">
+                <span className="max-w-[200px] truncate font-mono text-[10px] text-[#64748B]">
                   → {result.normalizedValue}
                 </span>
               )}

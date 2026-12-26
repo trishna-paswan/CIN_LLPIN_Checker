@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { Lock } from "lucide-react";
+import { FileSureLogo } from "../common/FileSureLogo";
 
 export function Header() {
   return (
@@ -7,16 +7,9 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <a
           href="#"
-          className="flex items-center gap-2.5 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/25 rounded-lg"
+          className="flex items-center gap-2.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/25"
         >
-          <Image
-            src="/images/filesure-logo.svg"
-            alt="FileSure logo"
-            width={30}
-            height={30}
-            className="h-[30px] w-[30px] shrink-0"
-            priority
-          />
+          <FileSureLogo size={30} />
           <div className="flex items-baseline gap-2">
             <span className="text-[17px] font-bold tracking-tight text-[#0B1F3A]">
               FileSure<span className="text-[#1D4ED8]">.in</span>

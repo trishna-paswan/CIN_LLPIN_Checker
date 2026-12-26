@@ -89,12 +89,18 @@ export function ResultDetails({ result, copiedKey, onCopy }: ResultDetailsProps)
             <span>{result.detectionReason}</span>
           </div>
           {result.originalValue !== result.normalizedValue && (
-            <p className="text-[11px] text-[#64748B]">
+            <p className="break-all text-[11px] text-[#64748B]">
               Original input{" "}
-              <code className="font-mono text-[#334155]">{result.originalValue}</code>{" "}
+              <code className="font-mono text-[#334155]">
+                {result.originalValue.length > 96
+                  ? `${result.originalValue.slice(0, 96)}…`
+                  : result.originalValue}
+              </code>{" "}
               normalised to{" "}
               <code className="font-mono font-medium text-[#0B1F3A]">
-                {result.normalizedValue}
+                {result.normalizedValue.length > 96
+                  ? `${result.normalizedValue.slice(0, 96)}…`
+                  : result.normalizedValue}
               </code>
             </p>
           )}
@@ -239,6 +245,11 @@ export function ResultDetails({ result, copiedKey, onCopy }: ResultDetailsProps)
                 "Invalid"
               )}
             </div>
+            {cin.industry?.matchLevel === "LEGACY_SCHEME_UNMATCHED" && (
+              <div className="mt-0.5 text-[11px] text-[#B45309]">
+                Pre-2008 legacy NIC-1987/2004 code; NIC-2008 division lookup intentionally skipped to avoid false labels.
+              </div>
+            )}
             {cin.industry?.matchLevel === "DIVISION_ONLY" && (
               <div className="mt-0.5 text-[11px] text-[#B45309]">
                 2-digit division matched only; exact 5-digit code not bundled.

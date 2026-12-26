@@ -17,7 +17,7 @@ export interface CINDecoded {
     divisionCode?: string;
     divisionDescription?: string;
     recognized: boolean;
-    matchLevel: "EXACT_5_DIGIT" | "DIVISION_ONLY" | "UNRECOGNISED";
+    matchLevel: "EXACT_5_DIGIT" | "DIVISION_ONLY" | "LEGACY_SCHEME_UNMATCHED" | "UNRECOGNISED";
   };
   state?: {
     code: string;

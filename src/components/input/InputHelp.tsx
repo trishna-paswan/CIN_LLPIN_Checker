@@ -7,13 +7,13 @@ export function InputHelp() {
         <span>
           <span className="font-medium text-[#334155]">CIN:</span>{" "}
           <code className="font-mono text-[11px] text-[#0B1F3A]">
-            U72900KA2020PTC134567
+            L17110MH1973PLC019786
           </code>
         </span>
         <span className="hidden text-[#CBD5E1] sm:inline">·</span>
         <span>
           <span className="font-medium text-[#334155]">LLPIN:</span>{" "}
-          <code className="font-mono text-[11px] text-[#0B1F3A]">AAS-2513</code>
+          <code className="font-mono text-[11px] text-[#0B1F3A]">AAA-1234</code>
         </span>
         <span className="hidden text-[#CBD5E1] md:inline">·</span>
         <span className="hidden md:inline">
